@@ -113,9 +113,19 @@ def move_leap(location):
         
     return moves
 
+def move_around_one(location):
+    row, col = _encode_to_arr(location)
+    moves = []
 
+    possible_moves = [(1, 0), (1, 1), (0, 1), (-1, 0), (0, -1), (-1, -1), (1, -1), (-1, 1)]
+
+    for add_row, add_col in possible_moves:
+        new_row, new_col = row + add_row, col + add_col
+
+        if new_col > 0 and new_col < 9 and new_row < 9 and new_row > 0:
+            moves.append(_encode_to_output(new_row, new_col))
         
-
+    return moves
 
 
 

@@ -1,5 +1,5 @@
 from moves import move_forward_one
-from moves import move_adjacent
+from moves import move_adjacent_one
 
 class Pawn:
 
@@ -10,4 +10,4 @@ class Pawn:
     
     # return in grid format
     def _get_total_legal_moves(self):
-        moves = move_adjacent(self.location)
+        return move_adjacent_one(self.location) + move_forward_one(self.location)
