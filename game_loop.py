@@ -7,10 +7,8 @@ def _setup_game():
     board = Board(white, black)
     return white, black, board.get_board()
 
-
-
 def main():
-    _setup_game()
+    white, black, board = _setup_game()
 
 
 
