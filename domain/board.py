@@ -1,9 +1,9 @@
-from pieces.pawn import Pawn
-from pieces.rook import Rook
-from pieces.bishop import Bishop
-from pieces.king import King
-from pieces.knight import Knight
-from pieces.queen import Queen
+from domain.pieces.pawn import Pawn
+from domain.pieces.rook import Rook
+from domain.pieces.bishop import Bishop
+from domain.pieces.king import King
+from domain.pieces.knight import Knight
+from domain.pieces.queen import Queen
 
 class Board:
 

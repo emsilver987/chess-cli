@@ -4,7 +4,7 @@ Not meant to look great yet
 """
 from domain.moves import _encode_to_arr
 from domain.board import Board
-from domain.pieces import piece
+from domain.pieces.piece import Piece
 
 def _transform_ordering_into_output(row_col_arr, pos_to_piece):
     """
@@ -52,9 +52,12 @@ def _get_ordering(board):
     for coord, piece in board_map.items():
         row, col = _encode_to_arr(coord)
         order_to_output = col + (row * 10) # this lets all the difference in cols go before the rows to perserve ordering
-
         row_col_arr.append(order_to_output)
-        pos_to_piece[order_to_output] = piece.get_piece_name()
+
+        if piece == "":
+            pos_to_piece[order_to_output] = ""
+        else:
+            pos_to_piece[order_to_output] = piece.get_piece_name()
     
     row_col_arr.sort()
     

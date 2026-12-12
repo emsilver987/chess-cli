@@ -1,5 +1,5 @@
-from players import Player
-from domain import Board
+from players.player import Player
+from domain.board import Board
 from interface.output import print_board
 
 def _setup_game():

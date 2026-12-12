@@ -1,12 +1,14 @@
-from moves import move_leap
-from piece import Piece
+import domain.moves as moves
+from domain.pieces.piece import Piece
 
 class Knight(Piece):
 
-    def __init__(self):
-        self.name = "Knight"
-    
+    def __init__(self, piece_num, color, location):
+        self.piece_num = piece_num
+        self.color = color
+        self.location = location
+        self.name = "Knight"    
     
     # return in grid format
     def _get_total_legal_moves(self):
-        return move_leap(self.location)
+        return moves.move_leap(self.location)

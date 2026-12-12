@@ -12,7 +12,7 @@ def _encode_to_arr(location) -> tuple[int, int]:
     for a1, expect 1,1
     """
 
-    location.toList()
+    list(location)
     col, row = location
     
     alphabet_to_index = {char: idx for idx, char in enumerate(string.ascii_lowercase, start=1)}
