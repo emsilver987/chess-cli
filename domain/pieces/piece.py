@@ -1,8 +1,13 @@
 """
 Either need to delete this class or make it useful
 """
+from domain.moves import _encode_to_arr
 
 class Piece:
     
     def get_number_color_location(self):
         return (self.piece_num, self.color, self.location)
+    
+    def update_location(self, location):
+        self.location = location
+        self.location_arr = _encode_to_arr(location)

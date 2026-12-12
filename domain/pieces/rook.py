@@ -8,7 +8,8 @@ class Rook(Piece):
         self.color = color
         self.location = location
         self.name = "Rook"
-    
+        self.legal_moves = []
+
     # return in grid format
     def _get_total_legal_moves(self):
         return moves.move_horizontal(self.location) + moves.move_horizontal(self.location)
