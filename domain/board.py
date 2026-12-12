@@ -18,7 +18,7 @@ class Board:
             "a5": "", "b5": "", "c5": "", "d5": "", "e5": "", "f5": "", "g5": "", "h5":"",
             "a6": "", "b6": "", "c6": "", "d6": "", "e6": "", "f6": "", "g6": "", "h6":"",
             "a7": Pawn(1, self.black, "a7"), "b7": Pawn(2, self.black, "b7"), "c7": Pawn(3, self.black, "c7"), "d7": Pawn(4, self.black, "d7"), "e7": Pawn(5,self.black, "e7"), "f7": Pawn(6, self.black, "f7"), "g7": Pawn(7, self.black, "g7"), "h7": Pawn(8, self.black, "h7"),
-            "a8": Rook(1, self.black, "h7"), "b8": Knight(1, self.black, "b8"), "c8": Bishop(1, self.black, "c8"), "d8": Queen(1, self.black, "d8"), "e1": King(1, self.black, "e1"), "f1": Bishop(2, self.black, "f1"), "g1": Knight(2, self.black, "g1"), "h1": Rook(2, self.black, "h1"),
+            "a8": Rook(1, self.black, "h7"), "b8": Knight(1, self.black, "b8"), "c8": Bishop(1, self.black, "c8"), "d8": Queen(1, self.black, "d8"), "e8": King(1, self.black, "e8"), "f8": Bishop(2, self.black, "f8"), "g8": Knight(2, self.black, "g8"), "h8": Rook(2, self.black, "h8"),
         }
 
     # TODO    

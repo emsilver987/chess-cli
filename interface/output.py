@@ -13,8 +13,13 @@ def _transform_ordering_into_output(row_col_arr, pos_to_piece):
     
     for i in range(len(row_col_arr)):
         piece = pos_to_piece[row_col_arr[i]]
-        name = piece.get_piece_name()
-        
+
+        if piece == "":
+            row_col_arr[i] = "."
+            continue
+
+        name = piece.name
+
         match name:
             case "Rook":
                 output = "r"
@@ -28,12 +33,10 @@ def _transform_ordering_into_output(row_col_arr, pos_to_piece):
                 output = "p"
             case "Bishop":
                 output = "b"
-            case "":
-                output = "."
         
-        _, color, _ = piece.get_number_color_location()
-        if color.get_color() == "White" and output != ".":
+        if piece.color == "White":
             output = output.upper()
+
         row_col_arr[i] = output
     
     return row_col_arr
@@ -51,13 +54,13 @@ def _get_ordering(board):
 
     for coord, piece in board_map.items():
         row, col = _encode_to_arr(coord)
-        order_to_output = col + (row * 10) # this lets all the difference in cols go before the rows to perserve ordering
+        order_to_output = int(col) + (int(row) * 10) # this lets all the difference in cols go before the rows to perserve ordering
         row_col_arr.append(order_to_output)
 
         if piece == "":
             pos_to_piece[order_to_output] = ""
         else:
-            pos_to_piece[order_to_output] = piece.get_piece_name()
+            pos_to_piece[order_to_output] = piece
     
     row_col_arr.sort()
     
@@ -65,12 +68,19 @@ def _get_ordering(board):
 
 
 def print_board(board):
+    """
+    basic cli implementation
+    """
     row_col_arr, pos_to_piece = _get_ordering(board)
-    ordering_arr = _transform_ordering_into_output(row_col_arr, pos_to_piece)
+    ordering_arr = _transform_ordering_into_output(row_col_arr, pos_to_piece)[::-1]
+    print("      ","      ".join(["a","b","c","d","e","f","g","h"]))
+    print("     ______________________________________________________")
 
-    for i in range(len(ordering_arr)):
-        if i % 8 == 0:
-            print("\n")
-        
-        print(ordering_arr + " ")
+    for i in range(0, len(ordering_arr), 8):
+        print(8-i//8,"   |","      ".join(ordering_arr[i:i+8]), "|   ")
+        if i != 56:
+            print("     |                                                    |")
+        else:
+            print("     |____________________________________________________|")
+
 

@@ -5,6 +5,7 @@ class Player:
     def __init__(self, color, score=0):
         self.color = color
         self.coord_to_piece = {}
+        self.player_number = 0
 
         self.score = score
 
@@ -17,4 +18,4 @@ class Player:
     
     def get_color(self):
         return self.color
-
+    

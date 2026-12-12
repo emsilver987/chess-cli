@@ -4,7 +4,6 @@ All legal moves will be returned in ["a2", "b2",..., "e2"] fromat
 In arr format 8 is out of bounds
 """
 import string
-    
 
 def _encode_to_arr(location) -> tuple[int, int]:
     """
