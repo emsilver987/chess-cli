@@ -4,6 +4,10 @@ from piece import Piece
 
 
 class Pawn(Piece):
+
+    def __init__(self):
+        self.name = "Pawn"
+    
     
     # return in grid format
     def _get_total_legal_moves(self):

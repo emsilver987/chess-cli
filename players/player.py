@@ -1,4 +1,3 @@
-from re import L
 from domain.pieces import *
 
 class Player:
@@ -9,11 +8,13 @@ class Player:
 
         self.score = score
 
-
     def register_piece(self, piece):
         """
-        hashmap of each coord to piece for a color
+        hashmap of each coord to piece
         """
         _, _, location = piece.get_piece()
         self.coord_to_piece[location] = piece
+    
+    def get_color(self):
+        return self.color
 

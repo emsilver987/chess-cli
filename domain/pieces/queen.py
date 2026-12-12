@@ -5,6 +5,10 @@ from piece import Piece
 
 
 class Queen(Piece):
+
+    def __init__(self):
+        self.name = "Queen"
+    
     
     # return in grid format
     def _get_total_legal_moves(self):
