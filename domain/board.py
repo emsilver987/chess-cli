@@ -40,11 +40,11 @@ class Board:
         return
 
     def move_piece(self, start, end, piece, player_up):
-        self.board[start] == ""
+        self.board[start] = ""
 
         self._outcome_of_moving_piece(end, player_up)
 
-        self.board[end] == piece
+        self.board[end] = piece
 
     def get_color(self, location):
         piece = self.board[location]

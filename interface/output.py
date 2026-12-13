@@ -77,7 +77,7 @@ def print_board(board):
     print("     ______________________________________________________")
 
     for i in range(0, len(ordering_arr), 8):
-        print(8-i//8,"   |","      ".join(ordering_arr[i:i+8]), "|   ")
+        print(8-i//8,"   |","      ".join(ordering_arr[i:i+8][::-1]), "|   ")
         if i != 56:
             print("     |                                                    |")
         else:

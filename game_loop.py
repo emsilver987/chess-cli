@@ -61,46 +61,46 @@ def _switch_player_up(white, black, current):
 def pick_move(board, player_up):
     correct = False
 
+    # Pick start coord
     while not correct:
         _state_player(player_up)
         user_input = input("Enter the coordinates of the piece you are interested in (i.e. a2, b7)\n")
         correct, coordinate = _process_coordinate(user_input)
 
-    if board.board[coordinate] == "":
-        string = (coordinate, "is not a valid piece, try again")
-        error_message(string)
-        pick_move(board, player_up)
-        return
+        if board.board[coordinate] == "":
+            string = (coordinate, "is not a valid piece, try again")
+            error_message(string)
+            correct = False
+            continue
     
-    other_color = board.board[coordinate].get_color()
-    if other_color != player_up.color:
-        string = (f"Not a valid move. You are {player_up.color} you may not move a {other_color} piece. Try again.")
-        error_message(string)
-        pick_move(board, player_up)
+        other_color = board.board[coordinate].get_color()
+        if other_color != player_up.color:
+            string = (f"Not a valid move. You are {player_up.color} you may not move a {other_color} piece. Try again.")
+            error_message(string)
+            correct = False
     
+    # print available moves
     moves = board.board[coordinate].get_total_legal_moves()
-    
     whitespace(8)
     print_board(board)
-
     print(f"Player {player_up.player_number} has a {board.board[coordinate].name} piece at {coordinate} you can make the following the following moves:")
     for move in moves:
-        print(board.board[coordinate].name, "to", move)
-    
+        print(board.board[coordinate].name, coordinate, "--->", move)
     whitespace(1)
-    user_input = input("Pick the coordinate you want to move to\nOr click Enter to pick another piece\n")
-    correct, selected_move = _process_coordinate(user_input)
 
-    if not correct:
-        pick_move(board, player_up)
-    
+    # pick end coord
+    correct = False
     move_set = set(moves)
-    if selected_move not in move_set:
-        error_message("Not a valid move, try again")
-        pick_move(board, player_up)
+    while not correct:
+        user_input = input("Pick the coordinate you want to move to\n")
+        correct, selected_move = _process_coordinate(user_input)
+        if selected_move not in move_set:
+            print("Not a valid move, try again")
+            correct = False
     
-    print(f"{player_up.player_number} moved {board.board[coordinate].name} from {coordinate} to {selected_move}")
-
+    # output
+    whitespace(8)
+    print(f"Player {player_up.player_number} moved {board.board[coordinate].name} from {coordinate} ---> {selected_move}")
     return (coordinate, selected_move, board.board[coordinate])
 
 def main():
@@ -108,7 +108,6 @@ def main():
     black = Player("Black")
     _welcome_message(white, black)
     board = Board(white, black)
-    print_board(board)
 
     if white.player_number == 1:
         player_up = white
@@ -116,6 +115,7 @@ def main():
         player_up = black
 
     while True:
+        print_board(board)
         start, end, piece = pick_move(board, player_up)
         board.move_piece(start, end, piece, player_up)
         player_up = _switch_player_up(white, black, player_up)

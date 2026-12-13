@@ -31,10 +31,7 @@ def _legal_move(row, col, color, board):
 
     piece = board[_encode_to_output(row,col)]
 
-    if piece == "" :
-        return True
-    
-    if piece.color != color:
+    if piece == "" or piece.get_color() != color:
         return True
     
     return False
@@ -43,7 +40,7 @@ def move_forward_one(location, color, board):
     row, col = _encode_to_arr(location)
     moves = []
 
-    if color == "White":
+    if color.color == "White":
         if _legal_move(row+1, col, color, board):
             moves.append(_encode_to_output(row+1, col))
     
@@ -57,7 +54,7 @@ def move_adjacent_one(location, color, board):
     row, col = _encode_to_arr(location)
     moves = []
 
-    if color == "White":
+    if color.color == "White":
 
         if row + 1 < 9 and col - 1 > 0 and _legal_move(row+1, col-1, color, board) and board[_encode_to_output(row+1, col-1)] != "" and board[_encode_to_output(row+1, col-1)].color != color:
             moves.append(_encode_to_output(row+1, col-1))
