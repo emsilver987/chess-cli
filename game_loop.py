@@ -11,7 +11,7 @@ from interface.output import whitespace
 import random
 
 def _state_player(player_object):
-    print("You are Player", player_object.player_number, "playing as", player_object.color)
+    print("You are now Player", player_object.player_number, "playing as", player_object.color)
 
 def _welcome_message(white, black):
     print("______________________")

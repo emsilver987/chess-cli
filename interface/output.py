@@ -78,10 +78,15 @@ def print_board(board):
 
     for i in range(0, len(ordering_arr), 8):
         print(8-i//8,"   |","      ".join(ordering_arr[i:i+8][::-1]), "|   ")
-        if i != 56:
-            print("     |                                                    |")
-        else:
+        
+        if i == 0:
+            print("     |                                                    |    BLACK")
+        elif i == 48:
+            print("     |                                                    |    WHITE")
+        elif i == 56:
             print("     |____________________________________________________|")
+        else:
+            print("     |                                                    |")
 
 
 def error_message(string):
