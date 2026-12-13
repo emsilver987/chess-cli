@@ -5,6 +5,7 @@ from domain.pieces.king import King
 from domain.pieces.knight import Knight
 from domain.pieces.queen import Queen
 from domain.pieces.piece import Piece
+from players.player import Player
 
 class Board:
 
@@ -26,10 +27,24 @@ class Board:
             piece = self.board[key]
             if piece != "":
                 piece.attach_board(self.board)
+    
+    def _outcome_of_moving_piece(self, end_output, player_up):
+        """
+        Remove it from given player class
+        """
+        if self.board[end_output] == "":
+            return
+        
+        piece = self.board[end_output]
+        player_up.lost_a_piece(piece.name)   
+        return
 
-    # TODO    
-    def update_board(self):
-        pass
+    def move_piece(self, start, end, piece, player_up):
+        self.board[start] == ""
+
+        self._outcome_of_moving_piece(end, player_up)
+
+        self.board[end] == piece
 
     def get_color(self, location):
         piece = self.board[location]

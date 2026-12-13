@@ -12,7 +12,14 @@ class Piece:
         self.board = None
 
     def get_number_color_location(self):
-        return (self.piece_num, self.color, self.location)
+        return (self.piece_num, self.color.color, self.location)
+    
+    def get_color(self):
+        """
+        first .color is player object
+        second is on the player object that gets str for color
+        """
+        return self.color.color
     
     def update_location(self, location):
         self.location = location

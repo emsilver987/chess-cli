@@ -1,22 +1,29 @@
 from multiprocessing import Value
+from string import whitespace
 from types import NoneType
+from players import player
 from players.player import Player
 from domain.board import Board
 from interface.output import print_board
+from interface.output import error_message
+from interface.output import whitespace
 
 import random
+
+def _state_player(player_object):
+    print("You are Player", player_object.player_number, "playing as", player_object.color)
 
 def _welcome_message(white, black):
     print("______________________")
     print("WELCOME: to chess CLI")
     if random.randint(1,50) < 25:
         print("Player 1 is White")
-        white.player_num = 1
-        black.player_num = 2
+        white.set_player_number(1)
+        black.set_player_number(2)
     else:
         print("Player 1 is Black")
-        black.player_num = 1
-        white.player_num = 2
+        black.set_player_number(1)
+        white.set_player_number(2)
     print("----------------------")
 
 def _process_coordinate(user_input):
@@ -44,34 +51,74 @@ def _process_coordinate(user_input):
 def _select_move():
     pass
 
-def _available_moves(board):
+def _switch_player_up(white, black, current):
+
+    if white == current:
+        return black
+    else:
+        return white
+
+def pick_move(board, player_up):
     correct = False
 
     while not correct:
+        _state_player(player_up)
         user_input = input("Enter the coordinates of the piece you are interested in (i.e. a2, b7)\n")
         correct, coordinate = _process_coordinate(user_input)
 
     if board.board[coordinate] == "":
-        print("That is not a piece, try again")
-        _available_moves(board)
+        string = (coordinate, "is not a valid piece, try again")
+        error_message(string)
+        pick_move(board, player_up)
         return
     
+    other_color = board.board[coordinate].get_color()
+    if other_color != player_up.color:
+        string = (f"Not a valid move. You are {player_up.color} you may not move a {other_color} piece. Try again.")
+        error_message(string)
+        pick_move(board, player_up)
+    
     moves = board.board[coordinate].get_total_legal_moves()
-    print("For your", board.board[coordinate].name, "piece at", coordinate, "you can" +
-    "make the following the following moves", moves)
-    return
+    
+    whitespace(8)
+    print_board(board)
+
+    print(f"Player {player_up.player_number} has a {board.board[coordinate].name} piece at {coordinate} you can make the following the following moves:")
+    for move in moves:
+        print(board.board[coordinate].name, "to", move)
+    
+    whitespace(1)
+    user_input = input("Pick the coordinate you want to move to\nOr click Enter to pick another piece\n")
+    correct, selected_move = _process_coordinate(user_input)
+
+    if not correct:
+        pick_move(board, player_up)
+    
+    move_set = set(moves)
+    if selected_move not in move_set:
+        error_message("Not a valid move, try again")
+        pick_move(board, player_up)
+    
+    print(f"{player_up.player_number} moved {board.board[coordinate].name} from {coordinate} to {selected_move}")
+
+    return (coordinate, selected_move, board.board[coordinate])
 
 def main():
     white = Player("White")
     black = Player("Black")
     _welcome_message(white, black)
-    board = Board(white.color, black.color)
+    board = Board(white, black)
     print_board(board)
-    option = input("1. Select a move\n2. See available moves for a piece\n")
-    if option == "1":
-        _select_move()
-    elif option == "2":
-        _available_moves(board)
+
+    if white.player_number == 1:
+        player_up = white
+    else:
+        player_up = black
+
+    while True:
+        start, end, piece = pick_move(board, player_up)
+        board.move_piece(start, end, piece, player_up)
+        player_up = _switch_player_up(white, black, player_up)
 
 if __name__ == "__main__":
     main()

@@ -34,7 +34,7 @@ def _transform_ordering_into_output(row_col_arr, pos_to_piece):
             case "Bishop":
                 output = "b"
         
-        if piece.color == "White":
+        if piece.get_color() == "White":
             output = output.upper()
 
         row_col_arr[i] = output
@@ -82,5 +82,15 @@ def print_board(board):
             print("     |                                                    |")
         else:
             print("     |____________________________________________________|")
+
+
+def error_message(string):
+    print("\n----------------------")
+    print("ERROR:", string)
+    print("----------------------\n")
+
+def whitespace(num):
+    for _ in range(num):
+        print("\n")
 
 
