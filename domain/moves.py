@@ -5,6 +5,8 @@ In arr format 8 is out of bounds
 """
 import string
 
+from domain import board
+
 def _encode_to_arr(location) -> tuple[int, int]:
     """
     encode to 1-indexed (row, col) tuple
@@ -21,14 +23,13 @@ def _encode_to_arr(location) -> tuple[int, int]:
 def _encode_to_output(row, col):
     index_to_char = dict(enumerate(string.ascii_lowercase, start=1))
 
-    return "".join([row, index_to_char[col]])
+    return "".join([str(index_to_char[col]), str(row)])
 
-def _legal_move(row, col, color):
-    from domain.board import Board
+def _legal_move(row, col, color, board):
+    if row < 1 or row > 8 or col < 1 or col > 8:
+        return False
 
-    board_map = Board.board
-
-    piece = board_map[_encode_to_output(row,col)]
+    piece = board[_encode_to_output(row,col)]
 
     if piece == "" :
         return True
@@ -38,33 +39,47 @@ def _legal_move(row, col, color):
     
     return False
 
-def move_forward_one(location, color):
-    row, col = _encode_to_arr(location)
-    moves = []
-    
-    if _legal_move(row+1, col, color):
-        moves.append(_encode_to_output(row+1, col))
-    
-    return moves
-
-def move_adjacent_one(location, color):
+def move_forward_one(location, color, board):
     row, col = _encode_to_arr(location)
     moves = []
 
-    if row + 1 < 9 and col - 1 > 0 and _legal_move(row+1, col-1, color):
-        moves.append(_encode_to_output(row+1, col-1))
+    if color == "White":
+        if _legal_move(row+1, col, color, board):
+            moves.append(_encode_to_output(row+1, col))
     
-    if row + 1 < 9 and col + 1 < 9 and _legal_move(row+1, col+1, color):
-        moves.append(_encode_to_output(row+1, col+1))
+    else:
+        if _legal_move(row-1, col, color, board):
+            moves.append(_encode_to_output(row-1, col))
     
     return moves
 
-def move_horizontal(location, color):
+def move_adjacent_one(location, color, board):
+    row, col = _encode_to_arr(location)
+    moves = []
+
+    if color == "White":
+
+        if row + 1 < 9 and col - 1 > 0 and _legal_move(row+1, col-1, color, board) and board[_encode_to_output(row+1, col-1)] != "" and board[_encode_to_output(row+1, col-1)].color != color:
+            moves.append(_encode_to_output(row+1, col-1))
+        
+        if row + 1 < 9 and col + 1 < 9 and _legal_move(row+1, col+1, color, board) and board[_encode_to_output(row+1, col+1)] != "" and board[_encode_to_arr(row+1, col+1)].color != color:
+            moves.append(_encode_to_output(row+1, col+1))
+    else:
+
+        if row + 1 < 9 and col - 1 > 0 and _legal_move(row-1, col-1, color, board) and board[_encode_to_output(row-1, col-1)] != "" and board[_encode_to_output(row-1, col-1)].color != color:
+            moves.append(_encode_to_output(row+1, col-1))
+        
+        if row + 1 < 9 and col + 1 < 9 and _legal_move(row-1, col+1, color, board) and board[_encode_to_output(row-1, col+1)] != "" and board[_encode_to_arr(row-1, col+1)].color != color:
+            moves.append(_encode_to_output(row+1, col+1))
+    
+    return moves
+
+def move_horizontal(location, color, board):
     row, col = _encode_to_arr(location)
     moves = []
 
     for i in range(col-1, -1, 0):
-        if not _legal_move(row, i, color):
+        if not _legal_move(row, i, color, board):
             break
 
         moves.append(_encode_to_output(row, i))
@@ -72,19 +87,19 @@ def move_horizontal(location, color):
     # skip current position
 
     for i in range(col+1, 9):
-        if not _legal_move(row, i, color):
+        if not _legal_move(row, i, color, board):
             break
 
         moves.append(_encode_to_output(row, i))
     
     return moves
 
-def move_vertical(location, color):
+def move_vertical(location, color, board):
     row, col = _encode_to_arr(location)
     moves = []
 
     for i in range(row-1, -1, 0):
-        if not _legal_move(i, col, color):
+        if not _legal_move(i, col, color, board):
             break
 
         moves.append(_encode_to_output(i, col))
@@ -92,20 +107,20 @@ def move_vertical(location, color):
     # skip current position
 
     for i in range(row+1, 9):
-        if not _legal_move(i, col, color):
+        if not _legal_move(i, col, color, board):
             break
 
         moves.append(_encode_to_output(i, col))
     
     return moves
 
-def move_adjacent(location, color):
+def move_adjacent(location, color, board):
     row, col = _encode_to_arr(location)
     moves = []
 
     new_row, new_col = row+1, col+1
     while new_row < 9 and new_col < 9:
-        if not _legal_move(new_row, new_col, color):
+        if not _legal_move(new_row, new_col, color, board):
             break
 
         moves.append(_encode_to_output(new_row, new_col))
@@ -114,7 +129,7 @@ def move_adjacent(location, color):
     
     new_row, new_col = row+1, col-1
     while new_row < 9 and new_col > 0:
-        if not _legal_move(new_row, new_col, color):
+        if not _legal_move(new_row, new_col, color, board):
             break
 
         moves.append(_encode_to_output(new_row, new_col))
@@ -123,7 +138,7 @@ def move_adjacent(location, color):
     
     new_row, new_col = row-1, col-1
     while new_row > 0 and new_col > 0:
-        if not _legal_move(new_row, new_col, color):
+        if not _legal_move(new_row, new_col, color, board):
             break
 
         moves.append(_encode_to_output(new_row, new_col))
@@ -132,7 +147,7 @@ def move_adjacent(location, color):
 
     new_row, new_col = row-1, col+1
     while new_row > 0 and new_col < 9:
-        if not _legal_move(new_row, new_col, color):
+        if not _legal_move(new_row, new_col, color, board):
             break
 
         moves.append(_encode_to_output(new_row, new_col))
@@ -141,7 +156,7 @@ def move_adjacent(location, color):
     
     return moves
 
-def move_leap(location, color):
+def move_leap(location, color, board):
     row, col = _encode_to_arr(location)
     moves = []
 
@@ -150,12 +165,12 @@ def move_leap(location, color):
     for add_row, add_col in possible_moves:
         new_row, new_col = row + add_row, col + add_col
 
-        if new_col > 0 and new_col < 9 and new_row < 9 and new_row > 0 and _legal_move(new_row, new_col, color):
+        if new_col > 0 and new_col < 9 and new_row < 9 and new_row > 0 and _legal_move(new_row, new_col, color, board):
             moves.append(_encode_to_output(new_row, new_col))
         
     return moves
 
-def move_around_one(location, color):
+def move_around_one(location, color, board):
     row, col = _encode_to_arr(location)
     moves = []
 
@@ -164,7 +179,7 @@ def move_around_one(location, color):
     for add_row, add_col in possible_moves:
         new_row, new_col = row + add_row, col + add_col
 
-        if new_col > 0 and new_col < 9 and new_row < 9 and new_row > 0 and _legal_move(new_row, new_col, color):
+        if new_col > 0 and new_col < 9 and new_row < 9 and new_row > 0 and _legal_move(new_row, new_col, color, board):
             moves.append(_encode_to_output(new_row, new_col))
         
     return moves

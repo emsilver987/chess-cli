@@ -1,5 +1,6 @@
 from domain.moves import _encode_to_arr
 from domain.pieces.piece import Piece
+import domain.moves as moves
 
 class Rook(Piece):
 
@@ -10,4 +11,4 @@ class Rook(Piece):
 
     # return in grid format
     def get_total_legal_moves(self):
-        return moves.move_horizontal(self.location, self.color) + moves.move_horizontal(self.location, self.color)
+        return moves.move_horizontal(self.location, self.color,self.board) + moves.move_horizontal(self.location, self.color, self.board)

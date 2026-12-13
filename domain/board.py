@@ -4,6 +4,7 @@ from domain.pieces.bishop import Bishop
 from domain.pieces.king import King
 from domain.pieces.knight import Knight
 from domain.pieces.queen import Queen
+from domain.pieces.piece import Piece
 
 class Board:
 
@@ -21,9 +22,21 @@ class Board:
             "a8": Rook(1, self.black, "h7"), "b8": Knight(1, self.black, "b8"), "c8": Bishop(1, self.black, "c8"), "d8": Queen(1, self.black, "d8"), "e8": King(1, self.black, "e8"), "f8": Bishop(2, self.black, "f8"), "g8": Knight(2, self.black, "g8"), "h8": Rook(2, self.black, "h8"),
         }
 
+        for key in self.board:
+            piece = self.board[key]
+            if piece != "":
+                piece.attach_board(self.board)
+
     # TODO    
     def update_board(self):
         pass
-    
+
+    def get_color(self, location):
+        piece = self.board[location]
+        if piece == "":
+            return ""
+        
+        return piece.color
+
     def get_board(self):
         return self.board

@@ -11,4 +11,5 @@ class Pawn(Piece):
     
     # return in grid format
     def get_total_legal_moves(self):
-        return moves.move_adjacent_one(self.location, self.color) + moves.move_forward_one(self.location, self.color)
+        # this currently should only give adjacent IFFFF other color is there need to fix
+        return moves.move_adjacent_one(self.location, self.color, self.board) + moves.move_forward_one(self.location, self.color, self.board)

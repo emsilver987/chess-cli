@@ -11,5 +11,5 @@ class Bishop(Piece):
 
     # return in grid format
     def get_total_legal_moves(self):
-        return moves.move_adjacent(self.location, self.color)
+        return moves.move_adjacent(self.location, self.color, self.board)
 
