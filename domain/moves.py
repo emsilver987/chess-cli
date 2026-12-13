@@ -55,7 +55,6 @@ def move_adjacent_one(location, color, board):
     moves = []
 
     if color.color == "White":
-
         if row + 1 < 9 and col - 1 > 0 and _legal_move(row+1, col-1, color, board) and board[_encode_to_output(row+1, col-1)] != "" and board[_encode_to_output(row+1, col-1)].color != color:
             moves.append(_encode_to_output(row+1, col-1))
         
@@ -63,11 +62,11 @@ def move_adjacent_one(location, color, board):
             moves.append(_encode_to_output(row+1, col+1))
     else:
 
-        if row + 1 < 9 and col - 1 > 0 and _legal_move(row-1, col-1, color, board) and board[_encode_to_output(row-1, col-1)] != "" and board[_encode_to_output(row-1, col-1)].color != color:
-            moves.append(_encode_to_output(row+1, col-1))
+        if row - 1 < 9 and col - 1 > 0 and _legal_move(row-1, col-1, color, board) and board[_encode_to_output(row-1, col-1)] != "" and board[_encode_to_output(row-1, col-1)].color != color:
+            moves.append(_encode_to_output(row-1, col-1))
         
-        if row + 1 < 9 and col + 1 < 9 and _legal_move(row-1, col+1, color, board) and board[_encode_to_output(row-1, col+1)] != "" and board[_encode_to_arr(row-1, col+1)].color != color:
-            moves.append(_encode_to_output(row+1, col+1))
+        if row - 1 < 9 and col + 1 < 9 and _legal_move(row-1, col+1, color, board) and board[_encode_to_output(row-1, col+1)] != "" and board[_encode_to_arr(row-1, col+1)].color != color:
+            moves.append(_encode_to_output(row-1, col+1))
     
     return moves
 

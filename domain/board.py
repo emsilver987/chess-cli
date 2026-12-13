@@ -37,14 +37,14 @@ class Board:
         
         piece = self.board[end_output]
         player_up.lost_a_piece(piece.name)   
+        piece.remove()
         return
 
     def move_piece(self, start, end, piece, player_up):
         self.board[start] = ""
-
         self._outcome_of_moving_piece(end, player_up)
-
         self.board[end] = piece
+        piece.update_location(end)
 
     def get_color(self, location):
         piece = self.board[location]

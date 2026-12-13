@@ -10,9 +10,6 @@ class Piece:
         self.color = color
         self.location = location
         self.board = None
-
-    def get_number_color_location(self):
-        return (self.piece_num, self.color.color, self.location)
     
     def get_color(self):
         """
@@ -24,6 +21,9 @@ class Piece:
     def update_location(self, location):
         self.location = location
         self.location_arr = _encode_to_arr(location)
+    
+    def remove(self):
+        self.location = None
     
     def attach_board(self, board):
         self.board = board
